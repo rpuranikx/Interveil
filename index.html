@@ -124,8 +124,8 @@
 
 <section id="plug-in" aria-labelledby="plug-h"><div class="container">
   <div class="head">
-    <h2 id="plug-h">One line changes for most agents</h2>
-    <p>It speaks the APIs teams already use, so nobody rewrites their agent.</p>
+    <h2 id="plug-h">Setup is one line for most agents</h2>
+    <p>It was built around the most popular agent SDKs, so no rewriting your agent to use it.</p>
   </div>
   <div class="ledger-wrap"><table class="ledger">
     <thead><tr><th scope="col">Your stack</th><th scope="col">What you change</th></tr></thead>
@@ -141,45 +141,44 @@
 
 <section id="decisions" aria-labelledby="dec-h"><div class="container">
   <div class="head">
-    <h2 id="dec-h">Six calls I made, and what each costs</h2>
-    <p>Each had a reasonable alternative. These are the ones I’d defend.</p>
+    <h2 id="dec-h">Design decisions and their tradeoffs</h2>
+    <p>Each choice gave something up. The tradeoff is listed under each one.</p>
   </div>
   <div class="switch">
     <div class="tabs" role="tablist" aria-label="Decisions" id="dec-tabs" hidden>
-      <button type="button" role="tab" id="t-wire" aria-controls="p-wire" aria-selected="true">Sit on the wire</button>
+      <button type="button" role="tab" id="t-wire" aria-controls="p-wire" aria-selected="true">Wraps the agent</button>
       <button type="button" role="tab" id="t-yaml" aria-controls="p-yaml" aria-selected="false" tabindex="-1">Rules in YAML</button>
-      <button type="button" role="tab" id="t-whole" aria-controls="p-whole" aria-selected="false" tabindex="-1">Withhold the whole response</button>
-      <button type="button" role="tab" id="t-stream" aria-controls="p-stream" aria-selected="false" tabindex="-1">Hold tool calls to the end</button>
-      <button type="button" role="tab" id="t-session" aria-controls="p-session" aria-selected="false" tabindex="-1">Remember the session</button>
+      <button type="button" role="tab" id="t-whole" aria-controls="p-whole" aria-selected="false" tabindex="-1">Block the whole response</button>
+      <button type="button" role="tab" id="t-stream" aria-controls="p-stream" aria-selected="false" tabindex="-1">Hold tool calls until the end</button>
+      <button type="button" role="tab" id="t-session" aria-controls="p-session" aria-selected="false" tabindex="-1">Rules that track the session</button>
       <button type="button" role="tab" id="t-guard" aria-controls="p-guard" aria-selected="false" tabindex="-1">Don’t trust the agent</button>
     </div>
     <div class="panels-stack">
-      <div class="panel" role="tabpanel" id="p-wire" aria-labelledby="t-wire"><h3>Sit on the wire, not inside the agent</h3><p>Changing a base URL takes an afternoon. Rewriting an agent around a new framework doesn’t happen.</p><p class="cost"><b>Cost:</b> it only sees traffic that goes through it.</p></div>
-      <div class="panel" role="tabpanel" id="p-yaml" aria-labelledby="t-yaml"><h3>Rules in YAML that fail closed</h3><p>The people who own the refund policy can read the rule. A typo stops the server instead of allowing everything.</p><p class="cost"><b>Cost:</b> less expressive than code.</p></div>
-      <div class="panel" role="tabpanel" id="p-whole" aria-labelledby="t-whole"><h3>Withhold the whole response</h3><p>If one call is bad, none are handed over, and the agent is told which rule and why, so it doesn’t crash or retry blindly.</p><p class="cost"><b>Cost:</b> a safe call in the same response waits a turn.</p></div>
-      <div class="panel" role="tabpanel" id="p-stream" aria-labelledby="t-stream"><h3>Stream text, hold tool calls</h3><p>Text streams live. Tool-call chunks wait until the stream ends, then go out byte for byte or get replaced.</p><p class="cost"><b>Cost:</b> tool calls arrive at the end of the stream.</p></div>
-      <div class="panel" role="tabpanel" id="p-session" aria-labelledby="t-session"><h3>Rules that remember the session</h3><p><code>curl</code> in a fresh session is fine. <code>curl</code> after reading <code>.env</code> is how secrets leave. Try it in the coding agent above.</p><p class="cost"><b>Cost:</b> tags live in memory and clear on restart.</p></div>
-      <div class="panel" role="tabpanel" id="p-guard" aria-labelledby="t-guard"><h3>Don’t trust the agent with its own guard</h3><p>The hook only believes a server that signs a fresh nonce with a key the agent can’t read, running the pinned policy.</p><p class="cost"><b>Cost:</b> needs Claude Code’s sandbox, which native Windows lacks.</p></div>
+      <div class="panel" role="tabpanel" id="p-wire" aria-labelledby="t-wire"><h3>Wraps the agent, doesn’t interfere inside of it</h3><p>Changing the base URL takes seconds.</p><p class="cost"><b>Cost:</b> it only sees traffic that goes through it.</p></div>
+      <div class="panel" role="tabpanel" id="p-yaml" aria-labelledby="t-yaml"><h3>Rules in YAML that fail closed</h3><p>The people who own a policy can read and edit the rules, not just engineers. A typo stops the server from starting instead of letting everything through.</p><p class="cost"><b>Cost:</b> less expressive than code.</p></div>
+      <div class="panel" role="tabpanel" id="p-whole" aria-labelledby="t-whole"><h3>Block the whole response</h3><p>If one call in a response is blocked, the agent gets none of them, plus a note saying which rule blocked it and why. That way it can adjust instead of crashing or retrying the same thing.</p><p class="cost"><b>Cost:</b> a safe call in the same response waits a turn.</p></div>
+      <div class="panel" role="tabpanel" id="p-stream" aria-labelledby="t-stream"><h3>Stream text, hold tool calls until the end</h3><p>Text still streams to the user as it’s generated. Tool calls are held until the stream finishes, then sent through unchanged or replaced with the block note.</p><p class="cost"><b>Cost:</b> tool calls arrive at the end of the stream.</p></div>
+      <div class="panel" role="tabpanel" id="p-session" aria-labelledby="t-session"><h3>Rules that track the session</h3><p>A <code>curl</code> request is usually fine. A <code>curl</code> right after the agent read <code>.env</code> could be sending your secrets out, so rules can look at what happened earlier in the session. You can try this with the coding agent above.</p><p class="cost"><b>Cost:</b> tags live in memory and clear on restart.</p></div>
+      <div class="panel" role="tabpanel" id="p-guard" aria-labelledby="t-guard"><h3>Don’t trust the agent with its own guard</h3><p>An agent with shell access could start a fake server or edit the policy. So the hook only trusts a server that signs each check with a key the agent can’t read, running the policy you pinned.</p><p class="cost"><b>Cost:</b> it needs Claude Code’s sandbox, which native Windows doesn’t have.</p></div>
     </div>
   </div>
 </div></section>
 
 <section id="rollout" aria-labelledby="roll-h"><div class="container">
   <div class="head">
-    <h2 id="roll-h">How I’d roll it out with a team</h2>
-    <p>Nobody turns on blocking on day one.</p>
+    <h2 id="roll-h">How I’d deploy it for teams</h2>
   </div>
   <ol class="trail">
-    <li><span class="when">Day 1</span><h3>Point the agent at it and watch</h3><p>Everything allowed and recorded, so the team sees what their agent really calls.</p></li>
-    <li><span class="when">Days 2 and 3</span><h3>Write their policy as audit rules</h3><p>Refund limits, off-limits tools. The trace shows what each rule would catch.</p></li>
-    <li><span class="when">Week 1</span><h3>Switch to block and wire alerts</h3><p>Violations go to the channel their on-call already watches.</p></li>
+    <li><span class="when">Day 1</span><h3>Point the agent at it and watch</h3><p>Nothing is blocked yet. Every call is recorded so the team can see what their agent actually does.</p></li>
+    <li><span class="when">Days 2 and 3</span><h3>Write the team’s policy as audit rules</h3><p>Things like refund limits and off-limits tools. The trace shows what each rule would have caught.</p></li>
+    <li><span class="when">Week 1</span><h3>Turn on blocking and set up alerts</h3><p>Blocked calls get posted to the channel the on-call engineer already watches.</p></li>
   </ol>
 </div></section>
 
 <section id="reviews" class="band proof-band" aria-labelledby="rev-h"><div class="container">
   <div class="head">
-    <h2 id="rev-h">Attacked twice, every finding fixed</h2>
-    <p>Two adversarial security reviews in October. Each finding became a fix and a test.</p>
+    <h2 id="rev-h">Two security reviews, every finding fixed</h2>
+    <p>Two adversarial security reviews ran in October. Every finding got a fix and a test.</p>
   </div>
   <div class="proof">
     <div>
@@ -212,22 +211,22 @@
 
 <section id="limits" aria-labelledby="lim-h"><div class="container">
   <div class="head">
-    <h2 id="lim-h">Where it stops helping</h2>
-    <p><a href="https://github.com/rpuranikx/Interveil#limitations">Every limitation is in the README.</a></p>
+    <h2 id="lim-h">Limitations</h2>
+    <p><a href="https://github.com/rpuranikx/Interveil#limitations">These are also listed in the README.</a></p>
   </div>
   <ul class="limits">
     <li>It only governs traffic that goes through it. It isn’t a sandbox.</li>
     <li>It decides on what the model proposed, not what an allowed call then does.</li>
     <li>Agent identity is a header the client sends.</li>
     <li>One process, one SQLite file, v0.1, not on npm yet.</li>
-    <li>Command blocking is pattern matching: a speed bump for obvious damage, not a guarantee. The hard guarantees for coding agents come from Claude Code’s sandbox, which native Windows lacks.</li>
+    <li>Command blocking is pattern matching. It catches obvious damage but isn’t a guarantee. For coding agents, the hard guarantees come from Claude Code’s sandbox, which native Windows doesn’t have.</li>
   </ul>
 </div></section>
 
 <section id="run" aria-labelledby="run-h"><div class="container close">
   <div>
-    <h2 id="run-h">Run the whole thing locally</h2>
-    <p class="lead">A scripted model, so no API keys. Node 22.12+ and pnpm.</p>
+    <h2 id="run-h">Run it locally</h2>
+    <p class="lead">The demo uses a scripted model, so you don’t need API keys. You need Node 22.12+ and pnpm.</p>
     <div class="cmd">
       <div class="cmd-bar"><span>Terminal</span><button type="button" class="btn" id="copy">Copy</button></div>
       <pre id="cmd">git clone https://github.com/rpuranikx/Interveil
@@ -244,7 +243,7 @@ cd Interveil && pnpm install && pnpm demo</pre>
 <footer><div class="container foot">
   <div>
     <h2>Rishi Puranik</h2>
-    <p>I build the Python framework CNH uses to test its embedded hardware. Interveil started with one question: what stops the bad call before it runs?</p>
+    <p>I built Interveil to answer a question I kept coming back to: how does a team stop an AI agent from taking actions nobody approved?</p>
   </div>
   <div>
     <p class="h">Interveil</p>
