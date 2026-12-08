@@ -51,7 +51,7 @@ function loadPolicy(){
   const r = E.loadPolicyYaml($('pg-yaml').value);
   policyOk = r.ok;
   $('pg-err').textContent = r.ok ? '' : 'Policy refused, server would not start: ' + r.errors.join('; ');
-  $('pg-status').textContent = r.ok ? 'Engine ready, policy loaded' : 'Policy invalid';
+  $('pg-status').textContent = r.ok ? 'Try it: the real engine, running in your browser' : 'Policy invalid';
 }
 function reset(){ E && E.resetSession(); tags.clear(); showTags(); }
 function showTags(){ $('pg-tags').innerHTML = 'Session tags: ' + (tags.size ? [...tags].map(t => '<span class="measured amber">' + t + '</span>').join(', ') : 'none'); }

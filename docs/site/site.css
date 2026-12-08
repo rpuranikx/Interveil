@@ -6,7 +6,7 @@
 /* Hallmark · waive 79 · the playground (.pg) fills the space from 296px to the fold at 1440x900, the linter stops at the hero head · the working engine is the hero's visual and its action */
 /* Hallmark · waive 39b · chips and the agent switch are app UI inside the playground at 40px · a 44px chip row would push the verdict below the fold */
 /* Hallmark · dropped #problem, #try, #rollout, https://github.com/rpuranikx/Interveil#native-anthropic-and-responses-routes, https://github.com/rpuranikx/Interveil/actions/workflows/ci.yml, #built, #numbers, the rollout's policy-diff panel · those sections were merged into the diff, the plug-in table, the proof and the close when the copy was cut for gate 58 */
-/* Hallmark · reworded "I built a gateway that stops an AI agent's bad tool calls. Try to get one past it." to "Get a bad tool call past it." · gate 58 caps the hero head at seven words, and the user asked to drop the case-study framing */
+/* Hallmark · reworded "I built a gateway that stops an AI agent's bad tool calls. Try to get one past it." to "Stop an AI agent’s bad tool calls before they run." · the user asked for a head that says what the product does; it runs ten words, over 58's seven, on purpose */
 /* Hallmark · finish-review: subagent · 6 findings · 6 resolved · gap: none */
 /* Hallmark · answered F4 · the agent switch's pressed state is the cool instrument tint, not a primary button */
 @import url("./tokens.css");
@@ -57,7 +57,7 @@ section.proof-band { padding-block: var(--section-gap); }
 /* hero */
 .hero { padding-block: var(--space-2xl) var(--section-gap-s); border-top: 0; }
 .hero-top { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--hero-gap); align-items: end; }
-.hero h1 { font-size: var(--text-display-s); max-width: 16ch; }
+.hero h1 { font-size: var(--text-display-s); max-width: 18ch; }
 .hero .lead { color: var(--color-ink-2); margin-bottom: var(--space-md); }
 @media (max-width: 60rem) { .hero-top { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); } }
 
