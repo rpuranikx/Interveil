@@ -16,8 +16,8 @@
 /* nav */
 .nav { border-bottom: var(--rule-hair) solid var(--color-rule); }
 .nav .container { display: flex; justify-content: space-between; align-items: center; gap: var(--space-lg); min-height: 68px; }
-.mark { display: inline-flex; align-items: center; gap: var(--space-xs); text-decoration: none; color: var(--color-ink); }
-.mark i { width: 18px; height: 18px; border-radius: 5px; background: var(--color-accent); display: inline-block; flex: none; }
+.mark { display: inline-flex; align-items: baseline; gap: var(--space-xs); text-decoration: none; color: var(--color-ink); }
+.mark i { width: 18px; height: 18px; border-radius: 5px; background: var(--color-accent); display: inline-block; flex: none; align-self: center; }
 .mark b { font-weight: 600; font-size: var(--text-lg); letter-spacing: -0.01em; }
 .mark span { font-size: var(--text-sm); color: var(--color-muted); }
 .nav ul { display: flex; gap: var(--space-lg); list-style: none; margin: 0; padding: 0; font-size: var(--text-sm); }
