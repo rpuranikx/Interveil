@@ -8,7 +8,7 @@
 
 Point an agent's OpenAI `base_url` (or its MCP client) at Interveil. Every model call and tool call shows up live in a dashboard. Each tool call the model proposes is checked against your policy and a destructive-command blocklist, and disallowed calls are withheld before the agent ever receives them. Violations are recorded and can page you through a webhook.
 
-> **Status: v0.1.** Install from source; not yet on npm or PyPI. Read [Limitations](#limitations) before relying on it.
+> **Status: v0.1, maintenance mode.** Security fixes only; no new features are planned. Install from source; not on npm or PyPI. Read [Limitations](#limitations) before relying on it.
 
 ## Quick start
 
